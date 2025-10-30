@@ -1,0 +1,321 @@
+.transactionsWrapper {
+  padding: 20px 40px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fbfbfa, #f5f6f7);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #03194C;
+  margin: 0;
+  font-weight: 700;
+}
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.filterLabel {
+  font-size: 0.95rem;
+  color: #03194C;
+  font-weight: 600;
+}
+
+.userSelect {
+  padding: 8px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #03194C;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+
+.userSelect:hover {
+  border-color: #03194C;
+}
+
+.userSelect:focus {
+  outline: none;
+  border-color: #03194C;
+  box-shadow: 0 0 0 3px rgba(3, 25, 76, 0.1);
+}
+
+.statsCard {
+  background: linear-gradient(135deg, #03194C, #0a2f7a);
+  border-radius: 12px;
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  display: flex;
+  gap: 40px;
+  box-shadow: 0 8px 20px rgba(3, 25, 76, 0.2);
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statValue {
+  font-size: 1.8rem;
+  color: white;
+  font-weight: 700;
+}
+
+.noData {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  padding: 40px;
+}
+
+.eventsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.eventCard {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #e8e8e8;
+}
+
+.eventCard:hover {
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transform: translateY(-2px);
+}
+
+.eventHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, #03194C, #0a2f7a);
+  color: #ffffff;
+  transition: background 0.3s ease;
+}
+
+.eventHeader:hover {
+  background: linear-gradient(135deg, #0a2f7a, #03194C);
+}
+
+.eventHeader h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #e8e8e8;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #03194C;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table a {
+  color: #03194C;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  background-color: #e8f4ff;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.table a:hover {
+  background-color: #03194C;
+  color: white;
+}
+
+.deleteButton {
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+}
+
+.deleteButton:hover {
+  background-color: #cc0000;
+  transform: scale(1.05);
+}
+
+.receiptButton {
+  color: #03194C;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 12px;
+  background-color: #e8f4ff;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.receiptButton:hover {
+  background-color: #03194C;
+  color: white;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+  .transactionsWrapper {
+    padding: 15px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .filterSection {
+    width: 100%;
+    padding: 10px 15px;
+  }
+
+  .filterLabel {
+    font-size: 0.85rem;
+  }
+
+  .userSelect {
+    flex: 1;
+    min-width: auto;
+    font-size: 0.9rem;
+  }
+
+  .statsCard {
+    padding: 20px 15px;
+    gap: 20px;
+  }
+
+  .statItem {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .statLabel {
+    font-size: 0.75rem;
+  }
+
+  .statValue {
+    font-size: 1.4rem;
+  }
+
+  .eventCard {
+    border-radius: 8px;
+  }
+
+  .eventCard:hover {
+    transform: none;
+  }
+
+  .eventHeader {
+    padding: 12px 15px;
+    font-size: 1rem;
+  }
+
+  .eventHeader h2 {
+    font-size: 1rem;
+  }
+
+  .table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table th, .table td {
+    padding: 10px 8px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .table th {
+    font-size: 0.75rem;
+  }
+
+  .deleteButton {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .receiptButton, .table a {
+    padding: 4px 8px;
+    font-size: 0.85rem;
+  }
+
+  .noData {
+    font-size: 1rem;
+    padding: 30px 15px;
+  }
+}

@@ -1,0 +1,129 @@
+.uploadWrapper {
+  padding: 30px;
+  background: linear-gradient(135deg, #f9f8f5, #f7f8f9);
+  min-height: 100vh;
+  color: rgb(0, 0, 0);
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #03194C;
+  margin-bottom: 20px;
+}
+
+.uploadContainer {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+/* Form on the left */
+.form {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input, .fileInput {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Select wrapper for custom arrow */
+.selectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.selectWrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: white;
+  cursor: pointer;
+}
+
+/* Custom arrow */
+.selectWrapper::after {
+  content: "▾"; /* down arrow */
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  pointer-events: none;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: #FECB00;
+  color: #03194C;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Progress Column on the right */
+.progressColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.progressStep {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-top: 3px;
+}
+
+.stepText p {
+  font-size: 0.85rem;
+  color: rgb(0, 0, 0);
+  opacity: 0.8;
+  margin-top: 3px;
+}
+
+
+.progressColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Hide progress column on mobile */
+@media screen and (max-width: 768px) {
+  .progressColumn {
+    display: none;
+  }
+}

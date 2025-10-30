@@ -1,0 +1,17 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyCZSbgF05nuWjf4V9Uq6A5X-U43lX3JPcM",
+  authDomain: "ssa-finance.firebaseapp.com",
+  projectId: "ssa-finance",
+  storageBucket: "ssa-finance.firebasestorage.app",
+  messagingSenderId: "985925601800",
+  appId: "1:985925601800:web:9227c212946ef5f8eddfbd"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
