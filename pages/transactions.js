@@ -20,6 +20,7 @@ export default function Transactions() {
     });
     fetchTransactions();
     return () => unsubscribe();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchTransactions = async () => {

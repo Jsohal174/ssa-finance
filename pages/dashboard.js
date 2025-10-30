@@ -41,8 +41,8 @@ export default function Dashboard() {
     upcomingEvents: [],
     budget: 5000,
   });
-  const [timeFilter, setTimeFilter] = useState("all");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [timeFilter] = useState("all");
+  const [selectedCategory] = useState("all");
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
@@ -50,6 +50,7 @@ export default function Dashboard() {
     });
     fetchTransactions();
     return () => unsubscribe();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchTransactions = async () => {
@@ -90,10 +91,6 @@ export default function Dashboard() {
     });
   };
 
-  const handleLogout = async () => {
-    await signOut(auth);
-    router.push("/login");
-  };
 
   const getFilteredTransactions = () => {
     let filtered = transactions;
