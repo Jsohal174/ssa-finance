@@ -110,7 +110,6 @@ export default function Transactions() {
       <Navbar />
       <div className={styles.transactionsWrapper}>
         <div className={styles.header}>
-          <h1 className={styles.title}>Transactions</h1>
           <div className={styles.filterSection}>
             <label className={styles.filterLabel}>Filter by User:</label>
             <select

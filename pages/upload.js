@@ -26,9 +26,12 @@ export default function Upload() {
   const [date, setDate] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [purchaserName, setPurchaserName] = useState("");
+  const [requestReimbursement, setRequestReimbursement] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showThankYou, setShowThankYou] = useState(false);
 
-  const categories = ["Food", "Transport", "Supplies", "Travel", "Other"];
+  const categories = ["Food", "Transport", "Supplies", "Travel", "Equipment", "Other"];
+  const paymentMethods = ["Cash", "Card", "Cheque", "E-Transfer"];
   const currentYear = new Date().getFullYear();
   const semesters = [`W${currentYear}`, `F${currentYear}`];
 
@@ -36,11 +39,12 @@ export default function Upload() {
     { label: "Event or Activity", value: selectedEvent, desc: "Select or add a new event for this expense." },
     { label: "Expense Category", value: category, desc: "Choose a category for this expense." },
     { label: "Semester", value: semester, desc: "Select the semester (e.g., F25, W25)." },
-    { label: "Amount (USD)", value: amount, desc: "Enter the total amount spent." },
+    { label: "Amount (CAD)", value: amount, desc: "Enter the total amount spent." },
     { label: "Additional Notes", value: notes, desc: "Provide extra details about the expense." },
     { label: "Date of Expense", value: date, desc: "Select the date the expense was made." },
     { label: "Payment Method", value: paymentMethod, desc: "Select how the expense was paid." },
     { label: "Purchaser Name", value: purchaserName, desc: "Enter the name of the person who paid." },
+    { label: "Request Reimbursement", value: requestReimbursement, desc: "Do you want to request reimbursement for this expense?" },
     { label: "Receipt Upload", value: file, desc: "Upload a receipt image or PDF file as proof." }
   ];
 
@@ -80,8 +84,9 @@ export default function Upload() {
     const cleanDate = date.trim();
     const cleanPayment = paymentMethod.trim();
     const cleanPurchaser = purchaserName.trim();
+    const cleanReimbursement = requestReimbursement.trim();
 
-    if (!cleanEvent || !cleanAmount || !cleanCategory || !cleanSemester || !cleanDate || !cleanPayment || !cleanPurchaser || !file) {
+    if (!cleanEvent || !cleanAmount || !cleanCategory || !cleanSemester || !cleanDate || !cleanPayment || !cleanPurchaser || !cleanReimbursement || !file) {
       return alert("⚠️ Please fill in all required fields.");
     }
 
@@ -101,13 +106,16 @@ export default function Upload() {
         date: cleanDate,
         paymentMethod: cleanPayment,
         purchaserName: cleanPurchaser,
+        requestReimbursement: cleanReimbursement === "Yes",
         receiptUrl: downloadURL,
         uploadedAt: serverTimestamp(),
         uploadedBy: auth.currentUser?.email || "unknown",
       });
 
-      alert("✅ Transaction uploaded successfully!");
+      // Show thank you modal
+      setShowThankYou(true);
 
+      // Reset form
       setFile(null);
       setSelectedEvent("");
       setCategory("");
@@ -117,6 +125,7 @@ export default function Upload() {
       setDate("");
       setPaymentMethod("");
       setPurchaserName("");
+      setRequestReimbursement("");
     } catch (err) {
       console.error(err);
       alert("Error uploading transaction: " + err);
@@ -169,7 +178,7 @@ export default function Upload() {
               type="number"
               min="0"
               step="0.01"
-              placeholder="Amount (USD)"
+              placeholder="Amount (CAD)"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               className={styles.input}
@@ -193,13 +202,14 @@ export default function Upload() {
             />
 
             {/* Payment Method */}
-            <input
-              type="text"
-              placeholder="Payment Method"
-              value={paymentMethod}
-              onChange={(e) => setPaymentMethod(e.target.value)}
-              className={styles.input}
-            />
+            <div className={styles.selectWrapper}>
+              <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)} className={styles.input}>
+                <option value="">Select Payment Method</option>
+                {paymentMethods.map((pm, idx) => (
+                  <option key={idx} value={pm}>{pm}</option>
+                ))}
+              </select>
+            </div>
 
             {/* Purchaser Name */}
             <input
@@ -209,6 +219,15 @@ export default function Upload() {
               onChange={(e) => setPurchaserName(e.target.value)}
               className={styles.input}
             />
+
+            {/* Request Reimbursement */}
+            <div className={styles.selectWrapper}>
+              <select value={requestReimbursement} onChange={(e) => setRequestReimbursement(e.target.value)} className={styles.input}>
+                <option value="">Would you like to get reimbursed?</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
 
             <input
               type="file"
@@ -241,6 +260,71 @@ export default function Upload() {
             })}
           </div>
         </div>
+
+        {/* Thank You Modal */}
+        {showThankYou && (
+          <div style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 1000
+          }}>
+            <div style={{
+              backgroundColor: 'white',
+              borderRadius: '20px',
+              padding: '40px',
+              textAlign: 'center',
+              maxWidth: '500px',
+              boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)'
+            }}>
+              <img
+                src="/thank-you-seva.png"
+                alt="Thank you!"
+                style={{
+                  width: '300px',
+                  height: 'auto',
+                  marginBottom: '20px',
+                  borderRadius: '10px'
+                }}
+              />
+              <h2 style={{
+                color: '#03194C',
+                fontSize: '32px',
+                marginBottom: '10px',
+                fontWeight: 'bold'
+              }}>Thank you for your seva!</h2>
+              <p style={{
+                color: '#666',
+                fontSize: '18px',
+                marginBottom: '30px'
+              }}>Your transaction has been uploaded successfully.</p>
+              <button
+                onClick={() => setShowThankYou(false)}
+                style={{
+                  backgroundColor: '#03194C',
+                  color: 'white',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '15px 40px',
+                  fontSize: '16px',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  transition: 'all 0.3s'
+                }}
+                onMouseOver={(e) => e.target.style.backgroundColor = '#FECB00'}
+                onMouseOut={(e) => e.target.style.backgroundColor = '#03194C'}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </AuthGuard>
   );

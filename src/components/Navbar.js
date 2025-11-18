@@ -25,6 +25,7 @@ export default function Navbar() {
         <a href="/" className={styles.navLink}>Dashboard</a>
         <a href="/upload" className={styles.navLink}>Upload Receipts</a>
         <a href="/transactions" className={styles.navLink}>Transactions</a>
+        <a href="/reimbursement-requests" className={styles.navLink}>Reimbursements</a>
         <button onClick={handleLogout} className={styles.logout}>Logout</button>
       </div>
 
@@ -39,6 +40,7 @@ export default function Navbar() {
           <a href="/" className={styles.navLink} onClick={() => setMenuOpen(false)}>Dashboard</a>
           <a href="/upload" className={styles.navLink} onClick={() => setMenuOpen(false)}>Upload Receipts</a>
           <a href="/transactions" className={styles.navLink} onClick={() => setMenuOpen(false)}>Transactions</a>
+          <a href="/reimbursement-requests" className={styles.navLink} onClick={() => setMenuOpen(false)}>Reimbursements</a>
           <button onClick={handleLogout} className={styles.logout}>Logout</button>
         </div>
       )}
